@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://useintera.github.io/intera-website/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b2f57?style=flat-square"></a>
+  <a href="https://useintera.xyz/"><img alt="Website" src="https://img.shields.io/badge/website-live-1b2f57?style=flat-square"></a>
   <img alt="Stage" src="https://img.shields.io/badge/stage-concept-ffb23e?style=flat-square">
   <img alt="Token" src="https://img.shields.io/badge/%24INTERA-not%20launched-e2382d?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1b2f57?style=flat-square"></a>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://useintera.github.io/intera-website/">Website</a> ·
+  <a href="https://useintera.xyz/">Website</a> ·
   <a href="docs/LITEPAPER.md">Litepaper</a> ·
   <a href="docs/API.md">API design</a> ·
   <a href="docs/SECURITY-MODEL.md">Security model</a> ·
@@ -33,7 +33,7 @@
 > [!IMPORTANT]
 > **Intera is at the concept stage.** The website includes a route simulator and a demo API key page. No wallet is connected, no service is live and no funds move.
 >
-> **The $INTERA token has not launched.** No contract address has been published, nothing is for sale and there is no presale. Until an address appears on the [official token page](https://useintera.github.io/intera-website/token.html) **and** on [@useintera](https://x.com/useintera), any token using the name is not ours.
+> **The $INTERA token has not launched.** No contract address has been published, nothing is for sale and there is no presale. Until an address appears on the [official token page](https://useintera.xyz/token.html) **and** on [@useintera](https://x.com/useintera), any token using the name is not ours.
 >
 > Intera is an independent project. It is not affiliated with, sponsored by or endorsed by Robinhood.
 
@@ -91,7 +91,7 @@ flowchart LR
 5. **Cross.** The asset moves between networks. Network costs come out of the amount sent, so the agent does not need a separate gas token.
 6. **Arrive.** The result lands in the agent's wallet with a transaction record anyone can verify.
 
-The landing page tells this story as a scroll-driven animation, and the [simulator](https://useintera.github.io/intera-website/?go=simulator) lets you change amounts and assets to see which route wins.
+The landing page tells this story as a scroll-driven animation, and the [simulator](https://useintera.xyz/?go=simulator) lets you change amounts and assets to see which route wins.
 
 ## Design principles
 
@@ -110,9 +110,9 @@ Being clear about status is part of earning trust, so here is exactly what is bu
 
 | Component | Status | Notes |
 | --- | --- | --- |
-| Website and scroll animation | ✅ Live | [useintera.github.io/intera-website](https://useintera.github.io/intera-website/) |
+| Website and scroll animation | ✅ Live | [useintera.xyz](https://useintera.xyz/) |
 | Route simulator | ✅ Live (sample data) | Rates and costs are illustrative, not market prices |
-| API design draft | ✅ Published | [docs/API.md](docs/API.md) and the [docs page](https://useintera.github.io/intera-website/docs.html) |
+| API design draft | ✅ Published | [docs/API.md](docs/API.md) and the [docs page](https://useintera.xyz/docs.html) |
 | Demo API keys | ✅ Live (browser only) | Keys are created and stored in your own browser |
 | Route engine | 🔜 Planned | Not live |
 | Test network | 🔜 Planned | Assets with no value |
@@ -241,7 +241,7 @@ Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING
 
 | Channel | Link |
 | --- | --- |
-| Website | <https://useintera.github.io/intera-website/> |
+| Website | <https://useintera.xyz/> |
 | X | [@useintera](https://x.com/useintera) |
 | GitHub | [github.com/useintera](https://github.com/useintera) |
 

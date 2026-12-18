@@ -39,4 +39,4 @@ Limited access for developers, with spending limits.
 
 ## $INTERA token
 
-The token is planned for Robinhood Chain but has no date. It will not launch before its contract, supply, allocation, unlock schedule and purpose are published, as described on the [token page](https://useintera.github.io/intera-website/token.html).
+The token is planned for Robinhood Chain but has no date. It will not launch before its contract, supply, allocation, unlock schedule and purpose are published, as described on the [token page](https://useintera.xyz/token.html).
