@@ -1,0 +1,15 @@
+{
+  "name": "intera-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for Intera, a concept asset exchange layer for AI agents.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npx -y http-server -p 4179 -c-1",
+    "build:3d": "esbuild src/objects3d.js --bundle --minify --format=iife --legal-comments=eof --outfile=objects3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.170.0"
+  }
+}

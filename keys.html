@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intera API keys: demo</title>
+<meta name="description" content="Create a demo Intera API key with permissions, a spending limit and an expiry date.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffb23e'/%3E%3Cpath d='M15 5.9a8 8 0 0 0 0 16z' fill='%2314213a'/%3E%3Cpath d='M17 10.1a8 8 0 0 1 0 16z' fill='%23d42e26'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="pages.js" defer></script>
+</head>
+<body>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ffb23e"/><path d="M15 5.9a8 8 0 0 0 0 16z" fill="#14213a"/><path d="M17 10.1a8 8 0 0 1 0 16z" fill="#d42e26"/></svg>INTERA</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="docs.html">Docs</a><a href="keys.html" aria-current="page">API keys</a><a href="token.html">Token</a><a class="xtop" href="https://x.com/useintera" target="_blank" rel="noopener" aria-label="Intera on X (opens in a new tab)" title="@useintera on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 2.5h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 2.5h6.4l4.4 5.9zm-1.1 16.5h1.7L7.4 4.3H5.5z"/></svg></a></nav></header>
+<main>
+<h1>One key per agent, with limits you set</h1>
+<p class="lead">Decide what each agent may do, how much it may move in one swap, and when its access ends.</p>
+<div class="actions"><button class="btn" id="new">Create demo key</button><a class="ghost" href="docs.html">Read the docs</a></div>
+<p class="demo">Demo: keys are made in this browser and work only on this page. The Intera service is not live yet.</p>
+
+<section class="first"><h2>Your keys</h2><div id="list"></div></section>
+
+<section id="test"><h2>Test a key</h2>
+<div class="bench"><form class="console" id="form" novalidate>
+<label for="k">API key</label><input id="k" autocomplete="off" spellcheck="false" placeholder="Paste a demo key">
+<label for="do">Request</label><select id="do"><option value="quote">Ask for an offer</option><option value="swap">Submit a swap</option></select>
+<label for="amt">Amount in USDC</label><input id="amt" inputmode="decimal" value="250">
+<div class="actions"><button class="btn">Send test request</button><button class="ghost" type="button" id="cp">Copy as cURL</button></div>
+</form><pre id="res" tabindex="0" aria-label="Response" aria-live="polite">Create a key, then send a request.</pre></div></section>
+
+<section><h2>How keys are designed</h2><dl class="facts">
+<dt>Shown once</dt><dd>The full key appears only when you create it. After that, only a fingerprint and the last four characters are kept.</dd>
+<dt>Limited by default</dt><dd>A new key can only ask for offers until you allow swaps.</dd>
+<dt>Never a wallet key</dt><dd>An API key cannot sign. Every swap still needs a signature from the agent's own wallet.</dd>
+<dt>Off in one step</dt><dd>Revoke a key and its next request is refused.</dd></dl></section>
+</main>
+<footer><a class="xbtn" href="https://x.com/useintera" target="_blank" rel="noopener" aria-label="Intera on X, @useintera (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 2.5h3.1l-6.8 7.8 8 10.6h-6.3l-4.9-6.4-5.6 6.4H2.2l7.3-8.3L1.8 2.5h6.4l4.4 5.9zm-1.1 16.5h1.7L7.4 4.3H5.5z"/></svg>@useintera</a><span>Intera concept site, 2026. An independent project, not affiliated with Robinhood.</span></footer>
+<dialog id="dlg" aria-labelledby="dt"><form class="sheet" id="make" novalidate>
+<h2 id="dt">Create demo key</h2>
+<div id="fields">
+<label for="nm">Name</label><input id="nm" maxlength="40" placeholder="Treasury agent" autocomplete="off"><p class="err" id="nerr" role="alert"></p>
+<fieldset><legend>Permission</legend>
+<label class="pick"><input type="radio" name="perm" value="quote" checked><span><strong>Offers only</strong>Compare routes. Cannot submit swaps.</span></label>
+<label class="pick"><input type="radio" name="perm" value="swap"><span><strong>Offers and swaps</strong>Submit swaps that the wallet has signed.</span></label></fieldset>
+<div class="two"><div id="limbox" hidden><label for="lim">Limit per swap, in USDC</label><input id="lim" inputmode="decimal" value="500"><p class="err" id="lerr" role="alert"></p></div>
+<div><label for="exp">Expires</label><select id="exp"><option value="7">In 7 days</option><option value="30" selected>In 30 days</option><option value="90">In 90 days</option><option value="0">Never</option></select></div></div>
+<div class="actions"><button class="btn">Create key</button><button class="ghost" type="button" data-close>Cancel</button></div></div>
+<div id="made" hidden><p>Copy it now. You will not be able to see the full key again.</p><code class="secret" id="secret" tabindex="0"></code>
+<div class="actions"><button class="btn" type="button" id="copykey">Copy key</button><button class="ghost" type="button" id="usekey">Test this key</button><button class="ghost" type="button" data-close>Done</button></div></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="at"><form class="sheet" id="askform" novalidate><h2 id="at"></h2><p id="atext"></p><div id="renbox"><label for="ren">Name</label><input id="ren" maxlength="40" autocomplete="off"><p class="err" id="rerr" role="alert"></p></div><div class="actions"><button class="btn" id="yes"></button><button class="ghost" type="button" data-close>Cancel</button></div></form></dialog>
+<script>
+const $=s=>document.querySelector(s),STORE='demo-api-keys',PREFIX='intera_demo_';
+let keys=[];try{const v=JSON.parse(localStorage.getItem(STORE));if(Array.isArray(v))keys=v}catch{}
+const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(keys))}catch{}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const num=v=>/^\d+(\.\d+)?$/.test(v=v.replace(/,/g,'').trim())?+v:NaN;
+const state=k=>k.revoked?'Revoked':k.expires&&k.expires<Date.now()?'Expired':'Active';
+const hash=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const secret=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let o='';while(o.length<32)for(const b of crypto.getRandomValues(new Uint8Array(48)))if(b<A.length*4&&o.length<32)o+=A[b%A.length];return PREFIX+o};
+async function copy(text,b){
+  let ok=true;try{await navigator.clipboard.writeText(text)}catch{const a=document.createElement('textarea');a.value=text;(b.closest('dialog')||document.body).append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  b.dataset.t??=b.textContent;b.textContent=ok?'Copied':'Copy failed';clearTimeout(b.timer);b.timer=setTimeout(()=>b.textContent=b.dataset.t,1600)}
+
+function render(){
+  const L=$('#list');L.replaceChildren();
+  if(!keys.length){const e=el('div','empty');e.append(el('p','','No keys yet. Create one for your first agent.'));L.append(e);return}
+  for(const k of keys){
+    const st=state(k),r=el('div','key'),a=el('div'),top=el('h3','',k.name),b=el('span','state '+st.toLowerCase(),st);
+    a.append(top,el('code','',PREFIX+'…'+k.last));
+    const m=el('p','meta',(k.perm==='swap'?'Offers and swaps, up to '+k.limit.toLocaleString('en-US')+' USDC each':'Offers only')+'. '+(k.expires?(st==='Expired'?'Expired ':'Expires ')+day(k.expires):'Does not expire')+'. '+(k.used?'Last used '+day(k.used):'Not used yet')+'.');
+    const acts=el('div','actions'),btn=(t,f)=>{const x=el('button','small',t);x.setAttribute('aria-label',t+' '+k.name);x.onclick=f;acts.append(x)};
+    if(st==='Active'){btn('Rename',()=>ask('rename',k));btn('Revoke',()=>ask('revoke',k))}else btn('Remove',()=>{keys=keys.filter(x=>x!==k);save();render();$('#new').focus()});
+    r.append(a,b,m,acts);L.append(r)}
+}
+/* create key */
+let fresh='';const dlg=$('#dlg'),askd=$('#ask');
+$('#new').onclick=()=>{$('#make').reset();$('#limbox').hidden=true;$('#nerr').textContent=$('#lerr').textContent='';$('#fields').hidden=false;$('#made').hidden=true;$('#dt').textContent='Create demo key';dlg.showModal();$('#nm').focus()};
+document.querySelectorAll('[name=perm]').forEach(r=>r.onchange=()=>$('#limbox').hidden=r.value!=='swap');
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+dlg.addEventListener('close',()=>{fresh='';$('#secret').textContent=''});
+$('#make').onsubmit=async e=>{e.preventDefault();if(!$('#made').hidden)return;
+  const name=$('#nm').value.trim(),perm=$('[name=perm]:checked').value,limit=num($('#lim').value),days=+$('#exp').value;
+  $('#nerr').textContent=name?'':'Enter a name.';$('#lerr').textContent=perm==='swap'&&!(limit>0)?'Enter an amount above zero.':'';
+  if(!name)return $('#nm').focus();if(perm==='swap'&&!(limit>0))return $('#lim').focus();
+  const s=secret();$('#made').hidden=false;$('#fields').hidden=true;
+  keys.unshift({id:crypto.randomUUID(),name,perm,limit:perm==='swap'?limit:0,hash:await hash(s),last:s.slice(-4),expires:days?Date.now()+days*864e5:0,used:0,revoked:false});
+  fresh=s;save();render();$('#dt').textContent=name+' is ready';$('#secret').textContent=s;$('#copykey').focus()};
+$('#copykey').onclick=e=>copy(fresh,e.currentTarget);
+$('#usekey').onclick=()=>{$('#k').value=fresh;dlg.close();$('#res').textContent='Ready. Send the test request.';$('#test').scrollIntoView();$('#form .btn').focus({preventScroll:true})};
+[['nm','nerr'],['lim','lerr'],['ren','rerr']].forEach(([i,e])=>$('#'+i).oninput=()=>$('#'+e).textContent='');
+/* rename and revoke */
+function ask(kind,k){const ren=kind==='rename';$('#at').textContent=ren?'Rename key':'Revoke '+k.name+'?';$('#atext').textContent=ren?'':'Requests with this key will be refused. This cannot be undone.';$('#renbox').hidden=!ren;$('#rerr').textContent='';$('#ren').value=k.name;$('#yes').textContent=ren?'Save name':'Revoke key';
+  $('#askform').onsubmit=e=>{e.preventDefault();if(ren){const v=$('#ren').value.trim();if(!v){$('#rerr').textContent='Enter a name.';return}k.name=v}else k.revoked=true;save();render();askd.close();$('#new').focus({preventScroll:true})};
+  askd.showModal();if(ren)$('#ren').select()}
+/* test key */
+const body=()=>$('#do').value==='swap'?{offer:'offer_sample_1',signature:'<signed by the agent wallet>'}:{send:($('#amt').value.trim()||'0')+' USDC @ base',receive:'ETH @ robinhood-chain'};
+$('#form').onsubmit=async e=>{e.preventDefault();
+  const show=(s,o)=>$('#res').textContent=s+' (sample)\n\n'+JSON.stringify(o,null,2),bad=(s,c,m)=>show(s,{error:c,message:m});
+  const v=$('#k').value.trim(),n=num($('#amt').value),swap=$('#do').value==='swap';
+  if(!v)return bad('401 Unauthorized','missing_key','Add an API key to the request.');
+  const h=await hash(v),k=keys.find(x=>x.hash===h);
+  if(!k)return bad('401 Unauthorized','invalid_key','This key does not exist.');
+  if(state(k)!=='Active')return bad('401 Unauthorized','key_'+state(k).toLowerCase(),'This key no longer works.');
+  if(!(n>0))return bad('400 Bad Request','invalid_amount','Enter an amount above zero.');
+  if(swap&&k.perm!=='swap')return bad('403 Forbidden','not_permitted','This key can only ask for offers.');
+  if(swap&&n>k.limit)return bad('403 Forbidden','over_limit','This key allows up to '+k.limit+' USDC per swap.');
+  k.used=Date.now();save();render();
+  swap?show('202 Accepted',{id:'flow_sample_1',status:'signed',amount:n+' USDC'}):show('200 OK',{id:'offer_sample_1',route:'Direct',receives:(n/3000*.9984).toFixed(5)+' ETH',expires_in_seconds:30})};
+$('#cp').onclick=e=>copy("curl -X POST https://api.example.com/v1/"+($('#do').value==='swap'?'flows':'offers')+" \\\n  -H \"Authorization: Bearer $INTERA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '"+JSON.stringify(body())+"'",e.currentTarget);
+render();
+</script>
+</body>
+</html>
