@@ -26,7 +26,7 @@ A compromise of Intera's own systems should not, on its own, be enough to move a
 
 ## Demo key page
 
-On the [demo API key page](https://useintera.github.io/intera-website/keys.html), keys are created in the browser. Only a SHA-256 hash and the last four characters are stored in the browser's local storage. The full key is shown once. Nothing is sent to a server.
+On the [demo API key page](https://useintera.xyz/keys.html), keys are created in the browser. Only a SHA-256 hash and the last four characters are stored in the browser's local storage. The full key is shown once. Nothing is sent to a server.
 
 ## Before mainnet
 

@@ -1,6 +1,6 @@
 # API design
 
-> **Design draft.** There is no live service or package yet. Use the [sample console](https://useintera.github.io/intera-website/docs.html) to see how responses would look. Field names and codes may change before release.
+> **Design draft.** There is no live service or package yet. Use the [sample console](https://useintera.xyz/docs.html) to see how responses would look. Field names and codes may change before release.
 
 ## Overview
 
@@ -28,7 +28,7 @@ Keys are scoped when they are created:
 | Limit per swap | A maximum amount, in USDC, for any single swap |
 | Expiry | 7, 30 or 90 days, or never |
 
-A key can be renamed or revoked at any time. A revoked key is refused on its next request. Try this with [demo keys](https://useintera.github.io/intera-website/keys.html).
+A key can be renamed or revoked at any time. A revoked key is refused on its next request. Try this with [demo keys](https://useintera.xyz/keys.html).
 
 > An API key can never sign. Every swap still needs a signature from the agent's own wallet.
 

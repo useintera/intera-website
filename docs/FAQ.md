@@ -16,7 +16,7 @@ No. In this design, network costs are taken from the asset being sent.
 Each offer expires quickly, and the agent can set a minimum. If the result would fall below it, the operation is cancelled.
 
 ### Is there an Intera token?
-Not yet. A launch on Robinhood Chain is planned, but no token is available and nothing is for sale. There is no presale. Any token using the name before an address is published on the [official token page](https://useintera.github.io/intera-website/token.html) and on [@useintera](https://x.com/useintera) is not ours.
+Not yet. A launch on Robinhood Chain is planned, but no token is available and nothing is for sale. There is no presale. Any token using the name before an address is published on the [official token page](https://useintera.xyz/token.html) and on [@useintera](https://x.com/useintera) is not ours.
 
 ### Is Intera part of Robinhood?
 No. Intera is an independent project and is not affiliated with or endorsed by Robinhood.
