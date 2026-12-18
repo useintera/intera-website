@@ -1,12 +1,12 @@
 *{box-sizing:border-box;margin:0}
 :root{--ink:#121312;--soft:#55554f;--line:#c9c7bf;--sun:#f55b21;--accent:#b23c0c;--pad:max(clamp(20px,5vw,72px),calc((100vw - 1320px)/2));--display:"Bricolage Grotesque",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{font:400 17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:linear-gradient(rgb(18 19 18/.04) 1px,transparent 1px) 0 0/32px 32px fixed,linear-gradient(90deg,rgb(18 19 18/.04) 1px,transparent 1px) 0 0/32px 32px fixed,#e9e8e3;overflow-wrap:break-word}
+body{font:400 17px/1.65 Figtree,system-ui,sans-serif;color:var(--ink);background:#e9e8e3;overflow-wrap:break-word}
 a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent)}
 [tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 /* sky stays fixed; the header uses the same sky so no seam shows */
-body::before,header::before{content:"";background:linear-gradient(rgb(18 19 18/.04) 1px,transparent 1px) 0 0/32px 32px fixed,linear-gradient(90deg,rgb(18 19 18/.04) 1px,transparent 1px) 0 0/32px 32px fixed,#e9e8e3}
+body::before,header::before{content:"";background:#e9e8e3}
 body::before{position:fixed;inset:0 0 auto;height:620px;z-index:-1}
 header::before{position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
 header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px var(--pad)}
