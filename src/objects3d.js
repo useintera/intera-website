@@ -3,6 +3,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
+// the Intera coin keeps the original logo colours (yellow, navy, red)
 const GOLD='#f55b21',NAVY='#1c1d1b',RED='#ff8a52',WHITE='#f7f6f2',SKY='#bdbab0';
 // one part: geometry + colour + surface (0 smooth plastic, 1 metal, 2 glowing)
 const part=(geo,color,type=0,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{
@@ -23,7 +24,7 @@ const coin=()=>{const p=[[0,.1],[.78,.1],[.81,.11],[.84,.15],[.88,.175],[.93,.17
 const half=s=>{const h=new Shape();h.absarc(s*.04,0,.5,Math.PI/2,s<0?Math.PI*1.5:-Math.PI/2,s>0);return h};
 const faces=f=>[...f(0),...f(Math.PI)];
 const MODEL={
-  intera:()=>[part(coin(),GOLD,1,0,0,0,Math.PI/2),...faces(r=>[part(puff(half(-1),.05,.035).translate(0,.14,.13),NAVY,0,0,0,0,0,r),part(puff(half(1),.05,.035).translate(0,-.14,.13),RED,0,0,0,0,0,r)])],
+  intera:()=>[part(coin(),'#ffc04a',1,0,0,0,Math.PI/2),...faces(r=>[part(puff(half(-1),.05,.035).translate(0,.14,.13),'#1b2f57',0,0,0,0,0,r),part(puff(half(1),.05,.035).translate(0,-.14,.13),'#e2382d',0,0,0,0,0,r)])],
   usdc:()=>[part(coin(),NAVY,0,0,0,0,Math.PI/2)],
   eth:()=>[part(coin(),RED,0,0,0,0,Math.PI/2)],
   agent:()=>[part(box(2,1.55,1.3,.5),WHITE),part(box(1.58,.98,.3,.15),NAVY,0,0,-.02,.58),
