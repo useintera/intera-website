@@ -3,7 +3,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,toCreasedNormals} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const GOLD='#ffc04a',NAVY='#1b2f57',RED='#e2382d',WHITE='#fff4e6',SKY='#7fd4ff';
+const GOLD='#f55b21',NAVY='#1c1d1b',RED='#ff8a52',WHITE='#f7f6f2',SKY='#bdbab0';
 // one part: geometry + colour + surface (0 smooth plastic, 1 metal, 2 glowing)
 const part=(geo,color,type=0,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{
   let q=geo.index?geo.toNonIndexed():geo;q=q.clone();
@@ -36,12 +36,12 @@ const MODEL={
   lock:()=>[part(tube([[-.5,-.1,0],[-.5,.35,0],[-.42,.72,0],[0,1,0],[.42,.72,0],[.5,.35,0],[.5,-.1,0]],.14,false),WHITE,1),part(box(1.75,1.32,.8,.3),NAVY,0,0,-.5,0),
     part(new CylinderGeometry(.2,.2,.08,32),GOLD,1,0,-.38,.4,Math.PI/2),part(box(.16,.42,.08,.04),GOLD,1,0,-.65,.4)],
   swap:()=>[part(puff(arrow(),.16,.1),NAVY,0,0,.6,0),part(puff(arrow(),.16,.1),RED,0,0,-.6,0,0,0,Math.PI)],
-  wallet:()=>[part(box(1.6,.9,.08,.04),WHITE,0,-.05,.62,.02,0,0,.05),part(box(1.5,.9,.08,.04),GOLD,0,.1,.48,.14,0,0,-.03),part(box(2.3,1.55,.62,.28),RED,0,0,-.12,0),part(box(2.34,.5,.66,.24),'#c92a22',0,0,-.66,0),
+  wallet:()=>[part(box(1.6,.9,.08,.04),WHITE,0,-.05,.62,.02,0,0,.05),part(box(1.5,.9,.08,.04),GOLD,0,.1,.48,.14,0,0,-.03),part(box(2.3,1.55,.62,.28),RED,0,0,-.12,0),part(box(2.34,.5,.66,.24),'#d9480f',0,0,-.66,0),
     part(box(.95,.5,.3,.14),NAVY,0,.78,-.08,.3),part(new SphereGeometry(.13,24,18),GOLD,1,.6,-.08,.46)]
 };
 const TEXT={usdc:'USDC',eth:'ETH'};
 const label=(w)=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),t=new CanvasTexture(c);t.colorSpace=SRGBColorSpace;t.anisotropy=8;
-  const paint=()=>{x.clearRect(0,0,256,256);x.font=`700 ${w.length>3?76:100}px "Bricolage Grotesque",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff4e6';x.fillText(w,128,134);t.needsUpdate=true};
+  const paint=()=>{x.clearRect(0,0,256,256);x.font=`700 ${w.length>3?76:100}px "Bricolage Grotesque",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f7f6f2';x.fillText(w,128,134);t.needsUpdate=true};
   paint();document.fonts?.load('700 80px "Bricolage Grotesque"').then(paint,()=>{});return t};
 
 window.makeObjects3D=(after)=>{
@@ -50,7 +50,7 @@ window.makeObjects3D=(after)=>{
   R.toneMapping=NeutralToneMapping;R.toneMappingExposure=1.08;R.setClearColor(0,0);
   const S=new Scene(),cam=new OrthographicCamera(0,1,0,-1,1,90000);cam.position.z=80000;
   const pm=new PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.035).texture;S.environmentIntensity=.75;pm.dispose();
-  const sun=new DirectionalLight('#fff3df',2.3);sun.position.set(-.6,1,1.1);const rim=new DirectionalLight('#9fdcff',1.3);rim.position.set(1,.1,-.4);S.add(sun,rim);
+  const sun=new DirectionalLight('#ffffff',2.3);sun.position.set(-.6,1,1.1);const rim=new DirectionalLight('#ffd9c4',1.3);rim.position.set(1,.1,-.4);S.add(sun,rim);
   const GEO={},TEX={},pool={},mask=new MeshBasicMaterial({colorWrite:false,transparent:true});
   const geo=k=>GEO[k]??=(()=>{const P=MODEL[k](),types=[0,1,2].filter(t=>P.some(p=>p.type===t)),gs=types.map(t=>mergeGeometries(P.filter(p=>p.type===t).map(p=>p.q)));return{g:mergeGeometries(gs,true),types}})();
   const mat=t=>t===2?new MeshBasicMaterial({vertexColors:true,transparent:true,toneMapped:false}):new MeshPhysicalMaterial({vertexColors:true,transparent:true,metalness:t?.38:0,roughness:t?.3:.34,clearcoat:t?.6:.7,clearcoatRoughness:.22});
